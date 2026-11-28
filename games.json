@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-28T07:21:57.999Z",
- "total": 176,
+ "updated": "2026-11-28T19:50:58.755Z",
+ "total": 177,
  "now": null,
  "games": [
   {
@@ -73,12 +73,12 @@
   {
    "appid": 578080,
    "name": "PUBG: BATTLEGROUNDS",
-   "hours2w": 3
+   "hours2w": 4
   },
   {
-   "appid": 431960,
-   "name": "Wallpaper Engine",
-   "hours2w": 0
+   "appid": 1732430,
+   "name": "Neighbors: Suburban Warfare",
+   "hours2w": 1
   }
  ]
 }
