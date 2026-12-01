@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-30T07:40:17.515Z",
+ "updated": "2026-12-01T01:39:54.042Z",
  "total": 177,
- "now": "Marvel Rivals",
+ "now": null,
  "games": [
   {
    "appid": 730,
@@ -59,16 +59,16 @@
    "hours": 50
   },
   {
-   "appid": 444090,
-   "name": "Paladins",
-   "hours": 35
+   "appid": 2767030,
+   "name": "Marvel Rivals",
+   "hours": 40
   }
  ],
  "recent": [
   {
    "appid": 2767030,
    "name": "Marvel Rivals",
-   "hours2w": 20
+   "hours2w": 35
   },
   {
    "appid": 578080,
