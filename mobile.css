@@ -1,0 +1,78 @@
+/* ===== v29 — interface do celular (refeita) =====
+   dock de abas embaixo · faixa de navegação · deslizar pro lado · sem gamepad na tela */
+/* o GIF do Cloud já é preto e branco: filtro em cima de GIF animado refaz o efeito em todo quadro e pesa (principalmente no celular) */
+.image-wrap img,.mini-avatar img{filter:none!important}
+
+@media(max-width:760px){
+  body.mobile .pad{display:none!important}
+  body.mobile #vscreen{height:calc(100vh - 132px - env(safe-area-inset-bottom));height:calc(100dvh - 132px - env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(255,255,255,.35),0 16px 36px rgba(0,0,0,.55)}
+  body.mobile .vol-hud{bottom:calc(14px + env(safe-area-inset-bottom));box-shadow:0 0 0 1px rgba(255,255,255,.8),0 0 18px rgba(255,255,255,.3),0 8px 22px rgba(0,0,0,.45)}
+  body.mobile .ly-pill{bottom:calc(82px + env(safe-area-inset-bottom))}
+  body.mobile .toasts>*{transform:scale(.8);transform-origin:50% 0}
+
+  /* conteúdo rolável: deixa espaço pro dock e só rola na vertical */
+  body.mobile #vscreen .home{padding:10px 14px 92px;zoom:1;touch-action:pan-y;overscroll-behavior:contain}
+  body.mobile #vscreen .profile-head{position:relative;padding:30px 44px 4px 0;gap:12px}
+  body.mobile #vscreen .mini-avatar{width:46px;height:46px}
+  body.mobile #vscreen .profile-head h1{font-size:30px}
+  body.mobile #vscreen .image-wrap{height:150px;border-radius:14px}
+  body.mobile #vscreen .image-wrap img{object-position:48% 28%!important}
+  body.mobile #vscreen .hero-card{gap:10px}
+  body.mobile #vscreen .hero-copy h2{font-size:30px;margin:4px 0 6px}
+  body.mobile #vscreen .hero-copy p{font-size:12px;line-height:1.5}
+
+  /* botão de voltar pra tela inicial */
+  .mlock{position:absolute;right:0;top:32px;width:36px;height:36px;border-radius:50%;padding:0;display:grid;place-items:center;color:#222;cursor:pointer;
+    border:1px solid #fff;background:radial-gradient(circle at 35% 25%,#fff,#d6d6d9 75%);box-shadow:0 3px 10px rgba(0,0,0,.25),inset 0 -3px 6px rgba(0,0,0,.1);-webkit-tap-highlight-color:transparent}
+  .mlock svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .mlock:active{transform:scale(.92)}
+
+  /* faixa de navegação (fica no topo enquanto rola) */
+  .mpager{position:sticky;top:-10px;z-index:6;display:grid;grid-template-columns:36px 1fr 36px;align-items:center;gap:6px;margin:0 -14px 10px;padding:6px 14px 7px;
+    background:linear-gradient(rgba(243,243,245,.97),rgba(236,236,240,.93));border-bottom:1px solid rgba(255,255,255,.9);box-shadow:0 8px 14px -10px rgba(0,0,0,.3)}
+  .mp-mid{text-align:center;display:grid;gap:1px;min-width:0}
+  .mp-name{font:italic 700 23px/1 "Cormorant Garamond",serif;text-transform:capitalize;color:#1a1a1e;text-shadow:0 0 12px rgba(255,255,255,.9)}
+  .mp-n{font:500 8.5px "DM Mono",monospace;letter-spacing:.24em;color:#555}
+  .mp-arr{width:34px;height:34px;border-radius:50%;padding:0;display:grid;place-items:center;color:#1a1a1e;cursor:pointer;border:1px solid #fff;
+    background:radial-gradient(circle at 35% 25%,#fff,#d4d4d8 78%);box-shadow:0 4px 10px rgba(0,0,0,.22),inset 0 -3px 6px rgba(0,0,0,.1);-webkit-tap-highlight-color:transparent}
+  .mp-arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .mp-arr:active{transform:scale(.9)}
+  .mp-l svg{animation:mpL 2.2s ease-in-out infinite}.mp-r svg{animation:mpR 2.2s ease-in-out infinite}
+  @keyframes mpL{0%,60%,100%{transform:none}30%{transform:translateX(-3px)}}
+  @keyframes mpR{0%,60%,100%{transform:none}30%{transform:translateX(3px)}}
+  .mp-dots{grid-column:1/-1;display:flex;justify-content:center;gap:6px;margin-top:4px}
+  .mp-dots i{width:6px;height:6px;border-radius:99px;background:rgba(0,0,0,.2);transition:width .3s cubic-bezier(.3,1.5,.5,1),background .3s}
+  .mp-dots i.on{width:22px;background:#17171b;box-shadow:0 0 8px rgba(255,255,255,.9)}
+
+  /* dock de abas */
+  body.mobile #vscreen>.menu.mdock{position:absolute;left:10px;right:10px;bottom:10px;top:auto;z-index:8;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:0;
+    margin:0;padding:7px 8px;height:60px;overflow:visible;-webkit-mask-image:none;mask-image:none;border-radius:24px;
+    background:linear-gradient(160deg,rgba(252,252,253,.98),rgba(226,226,231,.97));border:1px solid #fff;
+    box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 18px rgba(255,255,255,.35),inset 0 1px 0 #fff;animation:mpDock .5s cubic-bezier(.2,.9,.3,1) both}
+  body.mobile #vscreen #home.hidden~.menu.mdock{display:none}
+  @keyframes mpDock{from{opacity:0;transform:translateY(16px)}}
+  body.mobile #vscreen>.menu.mdock .menu-item{flex:none;width:38px;height:38px;margin:0;padding:0;scroll-snap-align:none;border-radius:50%;display:grid;place-items:center;transform:none;
+    background:transparent!important;box-shadow:none!important;border:0!important;color:#2a2a30;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+  body.mobile #vscreen>.menu.mdock .menu-item span,body.mobile #vscreen>.menu.mdock .menu-item::before,body.mobile #vscreen>.menu.mdock .menu-item::after{display:none!important}
+  body.mobile #vscreen>.menu.mdock .menu-item .bi{display:grid;place-items:center}
+  body.mobile #vscreen>.menu.mdock .menu-item .bi svg{width:22px;height:22px}
+  body.mobile #vscreen>.menu.mdock .menu-item.active{color:#fff;transform:translateY(-6px) scale(1.12);
+    background:radial-gradient(120% 90% at 30% 8%,rgba(255,255,255,.5),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 115%,#4a4a52,#0f0f13 65%)!important;
+    box-shadow:0 8px 14px -4px rgba(0,0,0,.55),0 0 0 2px #fff,0 0 14px rgba(255,255,255,.85)!important}
+
+  /* animação de troca de aba (vem da direita ao ir pra frente, da esquerda ao voltar) */
+  body.mobile #vscreen #home[data-dir=next] .panel.active-panel{animation:mpInR .42s cubic-bezier(.2,.9,.3,1) both}
+  body.mobile #vscreen #home[data-dir=prev] .panel.active-panel{animation:mpInL .42s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes mpInR{from{opacity:0;transform:translateX(46px)}}
+  @keyframes mpInL{from{opacity:0;transform:translateX(-46px)}}
+
+  /* dica de deslizar */
+  .mswipe{position:absolute;left:50%;bottom:84px;z-index:9;transform:translate(-50%,10px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;white-space:nowrap;
+    padding:9px 16px;border-radius:99px;color:#fff;background:rgba(14,14,18,.78);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 18px rgba(255,255,255,.35);transition:opacity .45s,transform .45s}
+  .mswipe.show{opacity:1;transform:translate(-50%,0)}
+  .mswipe b{font:500 9.5px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+  .mswipe span{font:300 22px/1 Inter,sans-serif}
+  .mswipe .ms-a{animation:mpL 1.4s ease-in-out infinite}.mswipe .ms-b{animation:mpR 1.4s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.mp-arr svg,.mswipe span{animation:none!important}}

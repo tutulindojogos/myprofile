@@ -1,0 +1,68 @@
+/* ===== v26 — exclusivo ✦ : carta holográfica (arrastável) + rastro de brilhos no cursor =====
+   Pra desfazer: apague ex.css/ex.js, a <figure class="holo"> no index.html e as 2 linhas que chamam eles. */
+.holo{position:absolute;left:2.4vw;top:39vh;width:172px;margin:0;transform:rotate(-5deg);perspective:700px}
+.hc{position:relative;padding:11px 11px 10px;border-radius:16px;overflow:hidden;color:#fff;isolation:isolate;
+  background:linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.07) 42%,rgba(0,0,0,.34)),#0d0d10;
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 22px rgba(255,255,255,.28),0 18px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 18px rgba(255,255,255,.12);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform;font-family:"DM Mono",monospace}
+.hc>*{position:relative;z-index:2}
+/* folha holográfica (só cinza/pérola) que acompanha o ponteiro */
+.hc .hc-foil{position:absolute;inset:-30%;z-index:1;opacity:.28;
+  background:conic-gradient(from 0deg at var(--mx,50%) var(--my,40%),#fff,#7c7c84,#f2f2f5,#55555c,#ffffff,#9c9ca4,#e9e9ee,#6a6a72,#fff);}
+.hc .hc-glit{position:absolute;inset:0;z-index:1;opacity:.5;
+  background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 18%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 44% 66%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 84% 78%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 12% 84%,#fff 0 1px,transparent 1.6px);
+  background-size:38px 41px,53px 47px,61px 59px,43px 57px,67px 51px;background-position:var(--gx,0) var(--gy,0)}
+.hc .hc-shine{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.35;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.9),transparent 55%)}
+.hc-top{display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+.hc-pic{position:relative;height:118px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.85),0 0 0 4px rgba(0,0,0,.45),0 0 16px rgba(255,255,255,.4);background:#111}
+.hc-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:47% 40%}
+.hc-ring{position:absolute;inset:0;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 30%,rgba(0,0,0,.35))}
+.hc-name{margin-top:10px;font:italic 700 21px/1 "Cormorant Garamond",serif;letter-spacing:.01em;text-shadow:0 0 10px rgba(255,255,255,.8)}
+.hc-sub{margin-top:3px;font-size:8px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.hc-bar{margin:9px 0 6px;height:16px;opacity:.9;background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 3px,#fff 3px 5px,transparent 5px 6px,#fff 6px 7px,transparent 7px 10px)}
+.hc-foot{display:flex;justify-content:space-between;font-size:7px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+/* brilho passeando de leve quando ninguém mexe */
+@keyframes hcIdle{0%,100%{--mx:30%}50%{--mx:70%}}
+@keyframes hcSway{from{transform:rotateX(3deg) rotateY(-7deg)}to{transform:rotateX(-3deg) rotateY(7deg)}}
+body.lite .holo .hc{animation:none!important}
+body.lite .hc .hc-glit{display:none}
+@media(prefers-reduced-motion:reduce){.holo .hc{animation:none!important}}
+/* rastro de brilhos */
+#sparkTrail{position:fixed;inset:0;z-index:9999;pointer-events:none}
+/* cursor de vidro (só no PC, some no modo leve) */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
+.cur-dot{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 8px #fff}
+.cur-ring{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.28),inset 0 0 8px rgba(255,255,255,.25);
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.28),rgba(255,255,255,.04) 60%)}
+.cur-ring:after{content:"";position:absolute;inset:0;border-radius:50%;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .2s;background:rgba(255,255,255,0)}
+html.ccur .cur-dot,html.ccur .cur-ring{opacity:1}
+html.ccur.ccur,html.ccur.ccur body,html.ccur.ccur body *{cursor:none!important}
+.cur-ring.hot:after{transform:scale(1.55);background:rgba(255,255,255,.2);box-shadow:0 0 0 1px rgba(255,255,255,.9)}
+.cur-ring.press:after{transform:scale(.6)}
+body.pol-hover .cur-ring:after{transform:scale(1.35);border-radius:10px}
+body.pol-drag .cur-ring:after{transform:scale(.8);background:rgba(255,255,255,.3)}
+body.lite .cur-dot,body.lite .cur-ring{display:none}
+/* moldura HUD: cantos finos + marcas, estático (custo zero) */
+.hud{position:fixed;inset:9px;z-index:3;pointer-events:none;
+  --c:rgba(255,255,255,.55);
+  background:
+    linear-gradient(var(--c),var(--c)) 0 0/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 0 0/1px 22px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 0/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 100% 0/1px 22px no-repeat,
+    linear-gradient(var(--c),var(--c)) 0 100%/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 0 100%/1px 22px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 100%/22px 1px no-repeat,linear-gradient(var(--c),var(--c)) 100% 100%/1px 22px no-repeat}
+.hud:before,.hud:after{content:"+";position:absolute;font:300 13px/1 "DM Mono",monospace;color:var(--c);top:50%;margin-top:-7px}
+.hud:before{left:-3px}.hud:after{right:-3px}
+.hud i{position:absolute;left:50%;transform:translateX(-50%);font:500 7px "DM Mono",monospace;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.5);font-style:normal;white-space:nowrap}
+.hud .t{top:-1px}.hud .b{bottom:30px}
+@media(max-width:900px){.hud{display:none}}
+@media(max-width:900px){.holo{display:none}}
+
+/* relógio do sistema (adesivo arrastável) */
+.stk.s9{left:17.5vw;top:3.2vh;display:grid;gap:1px;padding:8px 16px 9px;border-radius:16px;color:#fff;text-align:center;rotate:-3deg;
+  background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 0 18px rgba(255,255,255,.25),inset 0 1px 0 rgba(255,255,255,.8)}
+.stk.s9 b{font:italic 700 30px/1 "Cormorant Garamond",serif;letter-spacing:.02em;text-shadow:0 0 12px rgba(255,255,255,.8)}
+.stk.s9 i{font:500 7.5px "DM Mono",monospace;letter-spacing:.22em;text-transform:uppercase;font-style:normal;opacity:.8}
+@media(max-width:900px){.stk.s9{display:none}}

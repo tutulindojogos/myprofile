@@ -85,7 +85,7 @@
   document.addEventListener('pointerleave', () => { reset(cur); cur = null; });
 
   /* ---------- 3) moodboard arrastável ---------- */
-  const items = [...document.querySelectorAll('.moodboard .pol, .moodboard .stk')];
+  const items = [...document.querySelectorAll('.moodboard .pol, .moodboard .stk, .moodboard .holo')];
   const BKEY = 'tutu.board.v1';
   let saved = {}; try { saved = JSON.parse(localStorage.getItem(BKEY) || '{}'); } catch (e) {}
   const persist = () => { try { localStorage.setItem(BKEY, JSON.stringify(saved)); } catch (e) {} };

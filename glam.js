@@ -24,8 +24,7 @@
   }
   const add = (cls, node) => { const w = document.createElement('div'); w.className = 'gs ' + cls; w.appendChild(node); root.appendChild(w); };
   const sz = mobile ? .6 : 1; // menos pixels no celular
-  if (!mobile) { add('g0', halftone(800, 10, .13, true)); add('g3', halftone(160, 7, .17, false)); add('g4', halftone(160, 7, .17, false)); }
-  add('g1', halftone(Math.round(800 * sz), Math.round(9 * sz), .15, true)); add('g2', halftone(Math.round(900 * sz), Math.round(10 * sz), .14, true));
+  // (estrelas de bolinhas/halftone removidas a pedido)
   if (mobile) return;
   for (const c of ['irid', 'streak']) { const i = document.createElement('i'); i.className = c; root.insertBefore(i, root.firstChild); }
 
@@ -35,7 +34,7 @@
     <path d="M0-48Q6-6 48 0Q6 6 0 48Q-6 6-48 0Q-6-6 0-48Z" fill="url(#${id})" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M0-40Q3-8 -2-3Q-10-2-40 0Q-8-6 0-40Z" fill="#fff" opacity=".7"/></svg>`; };
   const sticker = (cls, html, css) => { const s = document.createElement('i'); s.className = 'st ' + cls; s.innerHTML = html; if (css) s.style.cssText = css; root.appendChild(s); return s; };
   // (estrelas de vidro removidas a pedido)
-  sticker('cd', '');
+  // (CD do canto removido a pedido)
   const txt = 'stay online ✦ y2k forever ✦ angel.exe ✦ ';
   sticker('gring', `<svg viewBox="0 0 120 120"><defs><path id="rp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="57" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.55)" stroke-width="1"/><text font-family="DM Mono,monospace" font-size="9.4" letter-spacing="2.6" fill="#fff"><textPath href="#rp">${txt}${txt}</textPath></text><path d="M60 40Q63 57 80 60Q63 63 60 80Q57 63 40 60Q57 57 60 40Z" fill="#fff"/></svg>`);
   const b1 = document.createElement('span'); b1.className = 'st bar'; b1.textContent = '✦ tutulindojogos — angel system — est. 2026 ✦'; root.appendChild(b1);

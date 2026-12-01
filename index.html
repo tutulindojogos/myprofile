@@ -18,7 +18,9 @@
   <link rel="stylesheet" href="glam.css?v=11">
   <link rel="stylesheet" href="wow.css?v=12">
   <link rel="stylesheet" href="lux.css?v=25">
-  <link rel="stylesheet" href="perf.css?v=10">
+  <link rel="stylesheet" href="perf.css?v=11">
+  <link rel="stylesheet" href="ex.css?v=3">
+  <link rel="stylesheet" href="mobile.css?v=3">
 </head>
 <body>
   <div id="loader" role="progressbar" aria-label="carregando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -33,6 +35,7 @@
     </div>
   </div>
   <noscript><style>#loader{display:none}</style></noscript>
+  <div class="hud" aria-hidden="true"></div>
   <div class="bg"><video id="bgv" autoplay muted loop playsinline preload="auto" poster="assets/bg.jpg?v=4"><source src="assets/bg_baked.mp4?v=5" type="video/mp4"></video></div>
   <script>if(matchMedia("(max-width: 760px)").matches){var _s=document.querySelector("#bgv source");_s.src="assets/bg_mobile.mp4?v=5";document.getElementById("bgv").load()}</script>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -41,7 +44,11 @@
   <div class="halo" aria-hidden="true"></div>
   <div class="mist" aria-hidden="true"></div>
   <div class="glam" id="glam" aria-hidden="true"></div>
-  <div class="moodboard" aria-hidden="true"><figure class="pol p1"><i class="tape"></i><div class="ph" style="background-position:79% 38%"></div><figcaption>angel.exe</figcaption></figure><figure class="pol p2"><i class="tape"></i><div class="ph" style="background-position:79% 78%"></div><figcaption>y2k forever</figcaption></figure><figure class="pol p3"><i class="tape"></i><div class="ph" style="background-position:79% 14%"></div><figcaption>stay online</figcaption></figure><span class="stk s1">✦ angelcore</span><span class="stk s2">2000s ♡ → ✧</span></div>
+  <div class="moodboard" aria-hidden="true"><figure class="holo p4"><div class="hc"><i class="hc-foil"></i><i class="hc-glit"></i><i class="hc-shine"></i>
+<div class="hc-top"><span>✦ angel system</span><span>nº 0001</span></div>
+<div class="hc-pic"><img src="assets/cloud.jpg" alt=""><i class="hc-ring"></i></div>
+<div class="hc-name">tutulindojogos</div><div class="hc-sub">angel.exe &middot; legendary</div>
+<div class="hc-bar"></div><div class="hc-foot"><span>est. 2026</span><span>stay online</span></div></div></figure><figure class="pol p2"><i class="tape"></i><div class="ph" style="background-position:79% 78%"></div><figcaption>y2k forever</figcaption></figure><figure class="pol p3"><i class="tape"></i><div class="ph" style="background-position:79% 14%"></div><figcaption>stay online</figcaption></figure><span class="stk s1">✦ angelcore</span><span class="stk s9" id="sysClock"><b>--:--</b><i>angel system &middot; online</i></span></div>
   <div class="charm" aria-hidden="true"><i class="chain"></i><img src="assets/angel-star.svg" alt=""></div>
 
   <div class="grain"></div>
@@ -94,7 +101,7 @@
           <div class="home hidden" id="home">
             <header class="profile-head">
               <div class="mini-avatar">
-                <img src="https://static.tvtropes.org/pmwiki/pub/images/scp1471_a.jpeg" alt="SCP-1471-A">
+                <img src="assets/cloud.jpg" alt="Cloud Strife">
               </div>
               <div>
                 <div class="eyebrow" id="greet">WELCOME BACK</div>
@@ -118,8 +125,8 @@
               <div class="hero-card">
                 <button class="sec-star" id="secStar" type="button" aria-label="mini-game secreto"><i>✧</i> secret game</button>
                 <div class="image-wrap">
-                  <img src="https://static.tvtropes.org/pmwiki/pub/images/scp1471_a.jpeg" alt="SCP-1471-A olhando pela porta">
-                  <span class="image-label">FILE_1471-A</span>
+                  <img src="assets/cloud.gif" alt="Cloud Strife">
+                  <span class="image-label">CLOUD_STRIFE</span>
                 </div>
                 <div class="hero-copy">
                   <span class="tiny">USER PROFILE</span>
@@ -179,7 +186,7 @@
               <div class="panel-title">NOW PLAYING</div>
               <div class="music-card">
                 <div class="album">
-                  <img src="https://static.tvtropes.org/pmwiki/pub/images/scp1471_a.jpeg" alt="">
+                  <img src="assets/cloud.gif" alt="">
                   <div class="play-ring">♫</div>
                 </div>
                 <div>
@@ -243,9 +250,11 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" onerror="document.write('<script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js&quot;><\/script>')"></script>
   <script src="script.js"></script>
   <script src="angel.js?v=9"></script>
-  <script src="glam.js?v=19"></script>
+  <script src="glam.js?v=20"></script>
+  <script src="ex.js?v=3"></script>
   <script src="wow.js?v=12"></script>
   <script src="lux.js?v=25"></script>
   <script src="perf.js?v=10"></script>
+  <script src="mobile.js?v=1"></script>
 </body>
 </html>
