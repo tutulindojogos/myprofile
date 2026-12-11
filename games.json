@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T14:03:22.411Z",
+ "updated": "2026-12-11T09:04:37.708Z",
  "total": 177,
  "now": null,
  "games": [
@@ -68,17 +68,17 @@
   {
    "appid": 2767030,
    "name": "Marvel Rivals",
-   "hours2w": 35
+   "hours2w": 31
+  },
+  {
+   "appid": 480,
+   "name": "Spacewar",
+   "hours2w": 12
   },
   {
    "appid": 578080,
    "name": "PUBG: BATTLEGROUNDS",
    "hours2w": 7
-  },
-  {
-   "appid": 1732430,
-   "name": "Neighbors: Suburban Warfare",
-   "hours2w": 1
   }
  ]
 }
