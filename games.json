@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T05:40:21.399Z",
+ "updated": "2026-12-12T21:55:23.181Z",
  "total": 177,
  "now": null,
  "games": [
@@ -68,7 +68,7 @@
   {
    "appid": 480,
    "name": "Spacewar",
-   "hours2w": 22
+   "hours2w": 25
   },
   {
    "appid": 2767030,
@@ -78,7 +78,7 @@
   {
    "appid": 578080,
    "name": "PUBG: BATTLEGROUNDS",
-   "hours2w": 7
+   "hours2w": 6
   }
  ]
 }
