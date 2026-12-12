@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T09:04:37.708Z",
+ "updated": "2026-12-12T05:40:21.399Z",
  "total": 177,
  "now": null,
  "games": [
@@ -66,14 +66,14 @@
  ],
  "recent": [
   {
-   "appid": 2767030,
-   "name": "Marvel Rivals",
-   "hours2w": 31
-  },
-  {
    "appid": 480,
    "name": "Spacewar",
-   "hours2w": 12
+   "hours2w": 22
+  },
+  {
+   "appid": 2767030,
+   "name": "Marvel Rivals",
+   "hours2w": 19
   },
   {
    "appid": 578080,
