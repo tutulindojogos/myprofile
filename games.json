@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T21:55:23.181Z",
+ "updated": "2026-12-13T12:56:31.990Z",
  "total": 177,
  "now": null,
  "games": [
@@ -68,7 +68,7 @@
   {
    "appid": 480,
    "name": "Spacewar",
-   "hours2w": 25
+   "hours2w": 28
   },
   {
    "appid": 2767030,
