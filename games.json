@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-19T11:46:46.470Z",
- "total": 178,
- "now": null,
+ "updated": "2026-12-19T16:51:05.798Z",
+ "total": 179,
+ "now": "Outlast",
  "games": [
   {
    "appid": 730,
@@ -76,8 +76,8 @@
    "hours2w": 2
   },
   {
-   "appid": 761890,
-   "name": "Albion Online",
+   "appid": 238320,
+   "name": "Outlast",
    "hours2w": 1
   }
  ]
