@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-27T22:01:16.657Z",
+ "updated": "2026-12-28T05:47:37.196Z",
  "total": 183,
- "now": "Bayonetta",
+ "now": null,
  "games": [
   {
    "appid": 730,
@@ -73,7 +73,7 @@
   {
    "appid": 460790,
    "name": "Bayonetta",
-   "hours2w": 18
+   "hours2w": 21
   },
   {
    "appid": 238320,
