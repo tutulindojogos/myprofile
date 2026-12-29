@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T14:50:08.878Z",
+ "updated": "2026-12-29T23:21:10.124Z",
  "total": 183,
  "now": null,
  "games": [
@@ -66,14 +66,14 @@
  ],
  "recent": [
   {
-   "appid": 480,
-   "name": "Spacewar",
-   "hours2w": 27
-  },
-  {
    "appid": 460790,
    "name": "Bayonetta",
    "hours2w": 21
+  },
+  {
+   "appid": 480,
+   "name": "Spacewar",
+   "hours2w": 19
   },
   {
    "appid": 238320,
