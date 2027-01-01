@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:21:43.070Z",
+ "updated": "2027-01-01T06:17:19.191Z",
  "total": 183,
  "now": null,
  "games": [
@@ -71,13 +71,13 @@
    "hours2w": 21
   },
   {
-   "appid": 480,
-   "name": "Spacewar",
-   "hours2w": 11
-  },
-  {
    "appid": 238320,
    "name": "Outlast",
+   "hours2w": 7
+  },
+  {
+   "appid": 480,
+   "name": "Spacewar",
    "hours2w": 7
   }
  ]
